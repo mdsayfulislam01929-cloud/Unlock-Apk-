@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Premium APK Access</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:430px;min-height:100vh;margin:auto;padding:24px;display:flex;align-items:center}
+.card{width:100%;background:#151515;border:1px solid #292929;border-radius:20px;padding:25px;text-align:center;box-shadow:0 10px 35px #000}
+.icon{font-size:55px;margin-bottom:12px}h1{font-size:25px;margin:8px 0 12px}p{color:#bbb;line-height:1.55}
+.price{font-size:32px;font-weight:700;margin:20px 0}
+.box{background:#0d0d0d;border:1px solid #303030;border-radius:14px;padding:16px;margin:15px 0}
+button,input{width:100%;height:52px;border-radius:11px;font-size:16px}
+button{border:0;background:#fff;color:#000;font-weight:700;cursor:pointer;margin-top:10px}
+input{border:1px solid #444;background:#111;color:#fff;padding:0 14px;outline:none}
+.hidden{display:none}.msg{min-height:22px;margin-top:12px;font-size:14px}
+.small{font-size:13px;color:#888}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card" id="buyPage">
+  <div class="icon">🔐</div>
+  <h1>Premium APK Access</h1>
+  <p>APK download করতে আগে payment করুন।</p>
+  <div class="price">৳100</div>
+
+  <div class="box">
+    <b>bKash — Send Money</b>
+    <p>এই নম্বরে ৳100 Send Money করুন:</p>
+    <h2>01929541915</h2>
+  </div>
+
+  <button onclick="showVerify()">Payment করেছি</button>
+  <p class="small">Payment করার পর Transaction ID দিয়ে verification request পাঠান।</p>
+</div>
+
+<div class="card hidden" id="verifyPage">
+  <div class="icon">🧾</div>
+  <h1>Payment Verification</h1>
+  <p>bKash Transaction ID দিন।</p>
+
+  <input id="trx" placeholder="Transaction ID" autocomplete="off">
+  <button onclick="verifyPayment()">Verify Payment</button>
+  <div class="msg" id="verifyMsg"></div>
+
+  <p class="small">
+    Demo UI: আসল payment verification-এর জন্য backend/bKash API সংযোগ প্রয়োজন।
+  </p>
+</div>
+
+<div class="card hidden" id="passwordPage">
+  <div class="icon">🔑</div>
+  <h1>Payment Successful</h1>
+  <p>আপনার download password:</p>
+  <div class="box"><h2 id="passwordText">5248785</h2></div>
+
+  <input id="downloadPassword" type="password" placeholder="Password দিন">
+  <button onclick="downloadAccess()">Unlock Download</button>
+  <div class="msg" id="downloadMsg"></div>
+</div>
+
+</div>
+
+<script>
+function showVerify(){
+  document.getElementById("buyPage").classList.add("hidden");
+  document.getElementById("verifyPage").classList.remove("hidden");
+}
+
+function verifyPayment(){
+  const trx=document.getElementById("trx").value.trim();
+  const msg=document.getElementById("verifyMsg");
+
+  if(!trx){
+    msg.style.color="#ff6666";
+    msg.textContent="Transaction ID দিন।";
+    return;
+  }
+
+  /* IMPORTANT:
+     এখানে real bKash/backend verification বসাতে হবে।
+     Client-side Transaction ID দিয়ে payment সত্যি হয়েছে কিনা
+     যাচাই করা নিরাপদ নয়।
+  */
+  msg.style.color="#ffcc66";
+  msg.textContent="Verification pending — backend verification প্রয়োজন।";
+}
+
+function downloadAccess(){
+  const pass=document.getElementById("downloadPassword").value;
+  const msg=document.getElementById("downloadMsg");
+
+  if(pass==="5248785"){
+    msg.style.color="#55ff88";
+    msg.textContent="Password correct. Download access ready.";
+    // এখানে verified APK download URL বসবে।
+  }else{
+    msg.style.color="#ff5555";
+    msg.textContent="Wrong Password!";
+  }
+}
+</script>
+</body>
+</html>
